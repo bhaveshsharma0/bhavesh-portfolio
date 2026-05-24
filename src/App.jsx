@@ -94,7 +94,7 @@ export default function App() {
               Bhavesh Sharma (Prince)
             </span>
             <span className="hidden sm:inline text-xs font-semibold text-[#94a3b8] tracking-wider uppercase mt-0.5">
-              Law Student • Engineer • Tech Innovator
+               Engineer • Tech Innovator
             </span>
           </div>
 
