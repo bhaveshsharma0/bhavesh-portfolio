@@ -580,61 +580,55 @@ export default function App() {
 
       {/* CORE CHECKOUT DIALOG MODAL (DIGITAL PACK CHECKLIST) */}
       {paymentModalOpen && (
-        <div className="fixed inset-0 z-50 bg-[#0a0e27]/80 backdrop-blur-sm flex items-center justify-center p-4 animate-fadeIn">
-          <div className="absolute inset-0" onClick={() => { setPaymentModalOpen(false); setPaymentSubmitted(false); }} />
-          <div className="relative w-full max-w-md bg-[#151b3b] border border-[#7c3aed]/30 rounded-2xl p-6 shadow-2xl space-y-6">
-            <div className="flex justify-between items-center">
-              <h3 className="text-xl font-bold text-white">Secure Asset Ledger</h3>
-              <button onClick={() => { setPaymentModalOpen(false); setPaymentSubmitted(false); }} className="text-[#94a3b8] hover:text-white">
-                <X size={20} />
-              </button>
-            </div>
-
-            {!paymentSubmitted ? (
-              <form onSubmit={(e) => { e.preventDefault(); setPaymentSubmitted(true); }} className="space-y-4">
-                <div className="p-4 bg-[#0a0e27] rounded-xl border border-white/5 flex justify-between items-center">
-                  <div>
-                    <h4 className="text-sm font-bold text-white">AI/ML Career Transition Checklist</h4>
-                    <span className="text-xs text-emerald-400 font-semibold block mt-0.5">Instant Digital Delivery Vector</span>
-                  </div>
-                  <span className="text-xl font-black text-white">$19.00</span>
-                </div>
-
-                <div className="space-y-2">
-                  <label className="block text-xs font-bold text-[#94a3b8] uppercase tracking-wider">Receipt Notification Destination</label>
-                  <input 
-                    type="email" 
-                    required 
-                    value={paymentEmail}
-                    onChange={(e) => setPaymentEmail(e.target.value)}
-                    placeholder="name@domain.com" 
-                    className="w-full bg-[#0a0e27] border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#7c3aed]" 
-                  />
-                </div>
-
-                <button type="submit" className="w-full py-3.5 bg-gradient-to-r from-[#7c3aed] to-pink-500 text-white font-bold text-sm rounded-xl shadow-lg transition-transform hover:scale-[1.01]">
-                  Complete Sandbox Purchase
-                </button>
-                <span className="block text-center text-xs text-[#94a3b8]">🔒 Standard 256-bit Secure Layer Interface Simulator</span>
-              </form>
-            ) : (
-              <div className="p-6 text-center space-y-4 bg-emerald-500/5 border border-emerald-500/20 rounded-xl">
-                <CheckCircle className="text-emerald-400 mx-auto" size={32} />
-                <h4 className="text-lg font-bold text-white">Transaction Verified!</h4>
-                <p className="text-xs text-[#94a3b8]">Asset download keys routing to {paymentEmail}</p>
-                <a 
-                  href="https://notion.so" 
-                  target="_blank" 
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0a0e27] border border-emerald-500/30 text-white font-bold text-xs rounded-xl mx-auto"
-                >
-                  <Download size={14} /> Initialize Access Asset Pipeline
-                </a>
-              </div>
-            )}
-          </div>
+  <div className="fixed inset-0 z-50 bg-[#0a0e27]/80 backdrop-blur-sm flex items-center justify-center p-4 animate-fadeIn">
+    <div className="absolute inset-0" onClick={() => setPaymentModalOpen(false)} />
+    <div className="relative w-full max-w-2xl bg-[#151b3b] border border-[#7c3aed]/30 rounded-2xl p-6 shadow-2xl space-y-4">
+      <div className="flex justify-between items-center">
+        <div>
+          <h3 className="text-xl font-bold text-white">AI/ML Career Transition Checklist</h3>
+          <p className="text-sm text-[#94a3b8]">Choose your payment method below</p>
         </div>
-      )}
+        <button onClick={() => setPaymentModalOpen(false)} className="text-[#94a3b8] hover:text-white"><X size={20} /></button>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+        {/* INDIA - UPI */}
+        <div className="p-5 rounded-xl bg-[#0a0e27] border border-emerald-500/20 space-y-3">
+          <span className="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded-md">🇮🇳 India — UPI</span>
+          <div className="text-2xl font-extrabold text-white">₹999 <span className="text-xs font-normal text-[#94a3b8]">one-time</span></div>
+          <div className="bg-white rounded-xl p-3 flex items-center justify-center">
+            <img
+              src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=upi://pay?pa=bhaveshsharmadell-5@oksbi%26pn=Bhavesh%20Sharma%26am=999%26cu=INR%26tn=AIML%20Checklist"
+              alt="UPI QR Code"
+              className="w-40 h-40"
+            />
+          </div>
+          <p className="text-xs text-center font-mono text-[#94a3b8]">bhaveshsharmadell-5@oksbi</p>
+          <p className="text-xs text-[#94a3b8]">Scan with GPay, PhonePe, or Paytm → take screenshot → email to <span className="text-white">sbhavesh@outlook.com</span></p>
+        </div>
+
+        {/* INTERNATIONAL - PayPal */}
+        <div className="p-5 rounded-xl bg-[#0a0e27] border border-[#00d9ff]/20 space-y-3">
+          <span className="text-xs font-bold text-[#00d9ff] bg-[#00d9ff]/10 px-2 py-1 rounded-md">🌍 International — PayPal</span>
+          <div className="text-2xl font-extrabold text-white">$19 <span className="text-xs font-normal text-[#94a3b8]">one-time</span></div>
+          
+            href="https://paypal.me/bhaveshsharma0/19"
+            target="_blank"
+            rel="noreferrer"
+            className="block w-full py-3 text-center bg-[#003087] hover:bg-[#002060] text-white font-bold rounded-xl transition-all"
+          >
+            Pay with PayPal
+          </a>
+          <p className="text-xs text-center text-[#94a3b8]">paypal.me/bhaveshsharma0</p>
+          <p className="text-xs text-[#94a3b8]">Complete PayPal payment → email receipt to <span className="text-white">sbhavesh@outlook.com</span></p>
+          <p className="text-xs text-[#94a3b8]">You'll receive the checklist within 24 hours ✓</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+)}
 
     </div>
   );
